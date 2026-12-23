@@ -25,7 +25,7 @@ RippleCore solves this problem by generating a QR code containing all the requir
 -  Real-time payment status tracking
 -  Automatic payment verification through Razorpay Webhooks
 -  Payment history storage
--  Transaction dashboard
+-  Password-protected transaction dashboard, 50 payments per page
 -  Automatic handling of expired and cancelled payment links
 -  Clean and responsive interface
 
@@ -53,7 +53,7 @@ payment_link.paid
 
 Payment fails when:
 
-- Payment link expires (15 minutes)
+- Payment link expires (16 minutes)
 - Payment is cancelled
 
 Corresponding webhook events:
@@ -62,6 +62,8 @@ Corresponding webhook events:
 payment_link.expired
 payment_link.cancelled
 ```
+
+Webhooks can be repeated or arrive out of order. SUCCESS is final, only a PENDING payment can become FAILED, and a late paid event still wins over FAILED. Other events are ignored.
 
 ---
 
@@ -104,15 +106,41 @@ Install dependencies:
 npm install
 ```
 
-```bash
-npm install express cors qrcode razorpay
-```
+Set these environment variables:
+
+| Variable | Purpose |
+|---|---|
+| `RAZORPAY_KEY_ID` | Razorpay API key |
+| `RAZORPAY_KEY_SECRET` | Razorpay API secret |
+| `RAZORPAY_WEBHOOK_SECRET` | Checks that webhooks really come from Razorpay |
+| `DASHBOARD_PASSWORD` | Opens the dashboard. Without it the dashboard stays locked |
 
 Start the backend server:
 
 ```bash
 node server.js
 ```
+
+---
+
+## Tests and Benchmark
+
+In the server folder:
+
+```bash
+npm test
+npm run benchmark
+```
+
+The benchmark uses a temporary database and made-up payments. Results on 23 December 2026, on one local machine (median of 3 runs):
+
+| Measurement | Before | After |
+|---|---|---|
+| Paid payments still correct after 4,000 repeated and out-of-order webhooks | 493 of 1,000 | 1,000 of 1,000 |
+| Dashboard API time with 100,000 transactions | 244 ms | 0.6 ms |
+| Dashboard API response size with 100,000 transactions | 10.6 MB | 6 KB |
+
+"Before" is `server/server.js` at commit `0a4bf14`. The fixes are status rules inside the SQL update, and loading 50 transactions at a time by id instead of the whole table.
 
 ---
 
@@ -143,6 +171,8 @@ Install dependencies:
 ```bash
 npm install
 ```
+
+Set `REACT_APP_API_URL` to the backend address, for example `http://localhost:4000`.
 
 Start the frontend:
 
