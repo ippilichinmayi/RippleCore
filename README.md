@@ -132,12 +132,12 @@ npm test
 npm run benchmark
 ```
 
-The benchmark uses a temporary database and made-up payments. Results on 23 December 2026, on one local machine (median of 3 runs):
+The benchmark uses a temporary database and made-up payments. Results on 23 December 2026, on one laptop (median of 3 runs):
 
 | Measurement | Before | After |
 |---|---|---|
-| Paid payments still correct after 4,000 repeated and out-of-order webhooks | 493 of 1,000 | 1,000 of 1,000 |
-| Dashboard API time with 100,000 transactions | 244 ms | 0.6 ms |
+| Paid payments still correct after 4,000 repeated and out-of-order webhooks | 494 of 1,000 | 1,000 of 1,000 |
+| Dashboard API time with 100,000 transactions | 226 ms | 0.8 ms |
 | Dashboard API response size with 100,000 transactions | 10.6 MB | 6 KB |
 
 "Before" is `server/server.js` at commit `0a4bf14`. The fixes are status rules inside the SQL update, and loading 50 transactions at a time by id instead of the whole table.
