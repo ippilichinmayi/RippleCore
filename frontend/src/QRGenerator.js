@@ -56,7 +56,7 @@ function QRGenerator() {
         </button>
 
         {qrImage && (
-          <div className="qr-section">+
+          <div className="qr-section">
             <h3>Scan to Pay</h3>
             <img  src={qrImage} alt="QR Code" />
           </div>
