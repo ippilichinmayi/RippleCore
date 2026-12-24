@@ -1,6 +1,6 @@
 # RippleCore
 
-RippleCore is a full-stack QR-based payment request platform that allows merchants to generate UPI payment QR codes and track payment status in real time. It simplifies digital payments by allowing customers to pay directly by scanning a QR code instead of manually entering payment details.
+RippleCore is a full-stack QR-based payment request platform that allows merchants to generate payment QR codes and track payment status in real time. It simplifies digital payments by allowing customers to pay directly by scanning a QR code instead of manually entering payment details.
 
 ---
 
@@ -35,7 +35,7 @@ RippleCore solves this problem by generating a QR code containing all the requir
 
 1. Merchant enters the payment amount and payment note.
 2. RippleCore generates a QR code.
-3. Customer scans the QR code using any UPI application.
+3. Customer scans the QR code with a phone camera, which opens the Razorpay payment page.
 4. Razorpay processes the payment.
 5. Payment status is automatically updated.
 
@@ -189,8 +189,8 @@ npm start
 3. Enter the payment amount.
 4. Enter a payment note.
 5. Click **Generate QR**.
-6. Scan the QR code using any UPI application.
-7. Complete the payment (currently in Razorpay Test Mode).
+6. Scan the QR code with your phone camera. It opens a Razorpay payment page, so do not scan it from inside a UPI app.
+7. Complete the payment. The project runs in Razorpay Test Mode, so choose Netbanking, pick any bank and click **Success**. No real money is used.
 8. View the updated payment status in the **Transaction Dashboard**.
 
 ---
@@ -205,6 +205,13 @@ The dashboard stores and displays:
 - Transaction History
 
 Payment status is automatically updated whenever Razorpay sends a webhook event.
+
+---
+
+## Known Limits
+
+- The live demo uses SQLite on Render's free plan, so new transactions are lost when the service restarts or sleeps.
+- The first request after a quiet period can take 50 seconds or more while the server wakes up.
 
 ---
 
